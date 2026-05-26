@@ -9,7 +9,7 @@ export const routes: Routes = [
     component: Layout,
     children: [
       { path: '', redirectTo: 'login', pathMatch: 'full' },
-       { 
+      { 
         path: 'login', 
         loadComponent: () => import('./features/auth/login/login').then(m => m.LoginComponent) 
       },
