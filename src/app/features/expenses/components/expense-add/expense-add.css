@@ -1,0 +1,35 @@
+.expense-add {
+  max-width: 400px;
+  margin: 0 auto;
+  background-color: #f9f9f9;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.expense-add h2 {
+  text-align: center;
+  color: #0033a0;
+}
+
+.expense-add form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.expense-add input, .expense-add button {
+  padding: 8px;
+  font-size: 14px;
+}
+
+.expense-add button {
+  background-color: #0033a0;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.expense-add button:hover {
+  background-color: #0055cc;
+}

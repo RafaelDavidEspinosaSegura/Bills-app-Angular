@@ -1,0 +1,65 @@
+<div class="expense-list">
+  <h2>Listado de gastos</h2>
+  <button (click)="toggleAddForm()">+ Nuevo Gasto</button>
+
+  @if (showAddForm()) {
+    <div class="add-expense">
+      <h3>Agregar gasto</h3>
+      <form (ngSubmit)="addExpense()">
+        <input [value]="description()" (input)="description.set($event.target.value)" placeholder="Descripción" required>
+        <input [value]="amount()" (input)="amount.set($event.target.valueAsNumber)" type="number" placeholder="Monto" required>
+        <input [value]="date() | date:'yyyy-MM-dd'" (input)="updateDate($event.target.value)" type="date" required>
+        <div class="form-actions">
+          <button type="submit">Guardar</button>
+          <button type="button" (click)="toggleAddForm()">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  }
+
+  <table>
+    <thead>
+      <tr>
+        <th>Descripción</th>
+        <th>Monto</th>
+        <th>Fecha</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (expense of expenses(); track expense.id) {
+        @if (editingExpense()?.id !== expense.id) {
+          <tr>
+            <td>{{ expense.description }}</td>
+            <td>${{ expense.amount }}</td>
+            <td>{{ expense.date | date:'dd/MM/yyyy' }}</td>
+            <td>
+              <button (click)="startEdit(expense)">Editar</button>
+              <button (click)="deleteExpense(expense.id)">Eliminar</button>
+            </td>
+          </tr>
+        } @else {
+          <tr>
+            <td colspan="4">
+              <form (ngSubmit)="saveEdit()">
+                <input [value]="editingExpense()!.description" 
+                       (input)="editingExpense()!.description = $event.target.value" 
+                       placeholder="Descripción">
+                <input [value]="editingExpense()!.amount" 
+                       (input)="editingExpense()!.amount = $event.target.valueAsNumber" 
+                       type="number" placeholder="Monto">
+                <input [value]="editingExpense()!.date | date:'yyyy-MM-dd'" 
+                       (input)="updateEditDate($event.target.value)" 
+                       type="date">
+                <div class="form-actions">
+                  <button type="submit">Guardar</button>
+                  <button type="button" (click)="cancelEdit()">Cancelar</button>
+                </div>
+              </form>
+            </td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>

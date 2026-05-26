@@ -1,0 +1,9 @@
+<div class="expense-add">
+  <h2>Agregar gasto</h2>
+  <form (ngSubmit)="addExpense()">
+    <input type="text" [(ngModel)]="description" name="description" placeholder="Descripción" required>
+    <input type="number" [(ngModel)]="amount" name="amount" placeholder="Monto" required>
+    <input type="date" [(ngModel)]="date" name="date" required>
+    <button type="submit">Guardar</button>
+  </form>
+</div>
